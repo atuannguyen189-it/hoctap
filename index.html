@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuấn Học Tập – Ứng dụng học tập cho học sinh tiểu học</title>
+<meta name="claude:search" content="Trang giới thiệu và tải về ứng dụng Android Tuấn Học Tập dành cho học sinh tiểu học. Có nút tải file APK, giới thiệu tính năng và hướng dẫn cài đặt. Giao diện xanh dương, thân thiện, giống một landing page tải app.">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f4f7ff;--card:#ffffff;--text:#172033;--muted:#55627a;--brand:#1d4ed8;--brand2:#0a2a6b;--line:#dbe3f5;--soft:#e8efff;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#16203a;--text:#e8edf8;--muted:#a3b0cc;--brand:#5b8cff;--brand2:#0a1d4d;--line:#27345a;--soft:#1b2749;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1424;--card:#16203a;--text:#e8edf8;--muted:#a3b0cc;--brand:#5b8cff;--brand2:#0a1d4d;--line:#27345a;--soft:#1b2749;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(160deg,#1e56c4,#0b3f9e 50%,#001a4d);color:#fff;padding:56px 0 64px;text-align:center}
+.logo{width:96px;height:96px;margin:0 auto 18px;border-radius:26px;background:#fff;display:grid;place-items:center;font-size:54px;box-shadow:0 8px 24px #0006}
+.hero h1{margin:0 0 10px;font-size:clamp(30px,6vw,46px);line-height:1.2}
+.hero p{margin:0 auto 26px;max-width:560px;font-size:18px;opacity:.92}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;margin:6px}
+.btn.main{background:#fff;color:#0b3f9e}.btn.ghost{border:2px solid #ffffffaa;color:#fff}
+.hero small{display:block;margin-top:14px;opacity:.8}
+section{padding:46px 0}
+h2{font-size:26px;margin:0 0 6px;text-align:center}
+.lead{text-align:center;color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card .ic{font-size:34px;margin-bottom:6px}
+.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0;color:var(--muted)}
+.steps{counter-reset:s;display:grid;gap:12px;max-width:640px;margin:0 auto}
+.steps li{list-style:none;counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 14px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps{padding:0;margin:0 auto}
+.cta{background:var(--soft);text-align:center;border-radius:28px;padding:34px 18px}
+.cta .btn.main{background:var(--brand);color:#fff}
+.note{color:var(--muted);font-size:14px;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding:26px 18px 34px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="logo">🦉</div>
+  <h1>Tuấn Học Tập</h1>
+  <p>Ứng dụng học tập vui và dễ dùng dành cho học sinh tiểu học. Bố mẹ quản lý, con học mọi lúc.</p>
+  <a class="btn main" href="https://github.com/atuannguyen189-it/hoctap/releases/latest/download/app-debug.apk">⬇️ Tải app cho Android</a>
+  <a class="btn ghost" href="#cai-dat">Hướng dẫn cài đặt</a>
+  <small>Miễn phí · Dành cho điện thoại Android</small>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>Vì sao các con thích học với Tuấn Học Tập?</h2>
+  <p class="lead">Gọn gàng, dễ bấm, giúp con học đều mỗi ngày.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">📚</div><h3>Học theo từng lớp</h3><p>Mỗi bé chọn đúng lớp của mình và làm bài phù hợp với chương trình tiểu học.</p></div>
+    <div class="card"><div class="ic">📈</div><h3>Theo dõi tiến độ</h3><p>Xem kết quả các lần làm bài và quá trình học, bài đang làm dở vẫn được giữ lại.</p></div>
+    <div class="card"><div class="ic">🏆</div><h3>Bảng vinh danh</h3><p>Điểm số và thành tích giúp con có thêm động lực học mỗi ngày.</p></div>
+    <div class="card"><div class="ic">👨‍👩‍👧</div><h3>Bố mẹ quản lý</h3><p>Tài khoản chủ tạo và quản lý tài khoản cho từng bé, xem tiến độ học của các con.</p></div>
+    <div class="card"><div class="ic">☁️</div><h3>Dùng trên nhiều máy</h3><p>Tài khoản và lịch sử học được lưu trên máy chủ, đổi điện thoại hay cài lại vẫn không mất.</p></div>
+    <div class="card"><div class="ic">🎨</div><h3>Giao diện dễ thương</h3><p>Chọn màu yêu thích, ảnh đại diện riêng cho từng bé và có chế độ nền tối.</p></div>
+  </div>
+</div></section>
+
+<section id="cai-dat" style="background:var(--soft)"><div class="wrap">
+  <h2>Cài đặt chỉ trong 4 bước</h2>
+  <p class="lead">Dành cho điện thoại Android.</p>
+  <ol class="steps">
+    <li>Bấm nút <b>Tải app cho Android</b> để tải file <b>app-debug.apk</b>.</li>
+    <li>Mở file vừa tải. Nếu máy hỏi, chọn <b>Cho phép cài ứng dụng từ nguồn này</b>.</li>
+    <li>Bấm <b>Cài đặt</b> và chờ vài giây.</li>
+    <li>Mở app, tạo tài khoản chủ, rồi thêm tài khoản cho bé và bắt đầu học.</li>
+  </ol>
+  <p class="note" style="text-align:center">Lần sau có bản mới, chỉ cần vào <b>Cài đặt → Cập nhật phiên bản</b> trong app, không cần tải lại từ trang này.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cta">
+    <h2>Sẵn sàng cho con học ngay hôm nay?</h2>
+    <p class="lead">Tải về chỉ mất ít phút, không cần đăng ký phức tạp.</p>
+    <a class="btn main" href="https://github.com/atuannguyen189-it/hoctap/releases/latest/download/app-debug.apk">⬇️ Tải Tuấn Học Tập</a>
+    <p class="note">Không tải được? <a href="https://github.com/atuannguyen189-it/hoctap/releases/latest" style="color:var(--brand)">Mở trang phát hành trên GitHub</a></p>
+  </div>
+</div></section>
+</main>
+
+<footer>Tạo bởi Tuấn Hust · Tuấn Học Tập – ứng dụng học tập cho học sinh tiểu học</footer>
+</body>
+</html>
