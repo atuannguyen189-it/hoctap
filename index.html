@@ -3,89 +3,356 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tuấn Học Tập – Ứng dụng học tập cho học sinh tiểu học</title>
-<meta name="claude:search" content="Trang giới thiệu và tải về ứng dụng Android Tuấn Học Tập dành cho học sinh tiểu học. Có nút tải file APK, giới thiệu tính năng và hướng dẫn cài đặt. Giao diện xanh dương, thân thiện, giống một landing page tải app.">
+<meta name="theme-color" content="#16503a">
+<meta name="description" content="Tuấn Học Tập giúp học sinh lớp 1–9 luyện Toán, Tiếng Anh, Tiếng Việt, Lịch sử và Địa lý; phụ huynh theo dõi tiến độ và quản lý tài khoản của con. Dùng trên Android, iPhone, iPad và máy tính.">
+<title>Tuấn Học Tập – Học vui, tiến bộ mỗi ngày</title>
 <style>
 :root{
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#f4f7ff;--card:#ffffff;--text:#172033;--muted:#55627a;--brand:#1d4ed8;--brand2:#0a2a6b;--line:#dbe3f5;--soft:#e8efff;color-scheme:light;
+  color-scheme:light;
+  --bg:#fbfaf3;
+  --card:#fff;
+  --ink:#24352d;
+  --muted:#63746a;
+  --brand:#21815a;
+  --brand-dark:#16503a;
+  --line:#e2e8dd;
+  --soft:#edf5e9;
+  --mint:#e2f3e7;
+  --yellow:#fff1cf;
+  --shadow:0 12px 32px #27463112;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#16203a;--text:#e8edf8;--muted:#a3b0cc;--brand:#5b8cff;--brand2:#0a1d4d;--line:#27345a;--soft:#1b2749;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1424;--card:#16203a;--text:#e8edf8;--muted:#a3b0cc;--brand:#5b8cff;--brand2:#0a1d4d;--line:#27345a;--soft:#1b2749;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:0 18px}
-.hero{background:linear-gradient(160deg,#1e56c4,#0b3f9e 50%,#001a4d);color:#fff;padding:56px 0 64px;text-align:center}
-.logo{width:96px;height:96px;margin:0 auto 18px;border-radius:26px;background:#fff;display:grid;place-items:center;font-size:54px;box-shadow:0 8px 24px #0006}
-.hero h1{margin:0 0 10px;font-size:clamp(30px,6vw,46px);line-height:1.2}
-.hero p{margin:0 auto 26px;max-width:560px;font-size:18px;opacity:.92}
-.btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;margin:6px}
-.btn.main{background:#fff;color:#0b3f9e}.btn.ghost{border:2px solid #ffffffaa;color:#fff}
-.hero small{display:block;margin-top:14px;opacity:.8}
-section{padding:46px 0}
-h2{font-size:26px;margin:0 0 6px;text-align:center}
-.lead{text-align:center;color:var(--muted);margin:0 0 26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
-.card .ic{font-size:34px;margin-bottom:6px}
-.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0;color:var(--muted)}
-.steps{counter-reset:s;display:grid;gap:12px;max-width:640px;margin:0 auto}
-.steps li{list-style:none;counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 14px 62px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
-.steps{padding:0;margin:0 auto}
-.cta{background:var(--soft);text-align:center;border-radius:28px;padding:34px 18px}
-.cta .btn.main{background:var(--brand);color:#fff}
-.note{color:var(--muted);font-size:14px;margin-top:10px}
-footer{text-align:center;color:var(--muted);padding:26px 18px 34px;font-size:14px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+h1,h2,h3,.brand{font-family:"Arial Rounded MT Bold","Trebuchet MS","Segoe UI",Arial,sans-serif}
+a{color:inherit}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:5;background:#fffffff2;border-bottom:1px solid #e2e8ddcc;backdrop-filter:blur(14px)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:18px;font-weight:850;white-space:nowrap}
+.brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--soft);font-size:25px}
+.nav-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px}
+.nav-links a{padding:9px 12px;color:var(--muted);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px}
+.nav-links a:hover{background:var(--soft);color:var(--brand)}
+.nav-links .nav-cta{background:var(--brand);color:#fff;padding-inline:16px}
+.hero{position:relative;overflow:hidden;padding:74px 0 70px;background:radial-gradient(ellipse at 82% 18%,#ffd17d88,transparent 34%),linear-gradient(130deg,#164632,#21815a 58%,#397b50);color:#fff}
+.hero:after{position:absolute;content:"";width:430px;height:430px;right:-175px;bottom:-300px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 42px #ffffff0a,0 0 0 90px #ffffff08}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #ffffff45;border-radius:999px;background:#ffffff16;color:#f5fff6;font-size:13px;font-weight:750}
+.hero h1{max-width:680px;margin:18px 0 14px;font-size:clamp(38px,6.2vw,66px);line-height:1.08;letter-spacing:-1.9px}
+.hero h1 span{color:#ffd17d}
+.hero-copy{max-width:620px;margin:0;color:#e5f3e8;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.btn{display:inline-flex;min-height:50px;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border:2px solid transparent;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-light{background:#fff;color:#16503a}
+.btn-outline{border-color:#ffffff8c;background:#ffffff0b;color:#fff}
+.btn-brand{background:var(--brand);color:#fff}
+.hero-note{margin:15px 0 0;color:#d5ead9;font-size:13px}
+.preview{padding:22px;border:1px solid #ffffff55;border-radius:28px;background:#ffffff18;box-shadow:0 24px 70px #102e1f40;backdrop-filter:blur(12px);transform:rotate(1.2deg)}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 16px}
+.preview-title{font-size:16px;font-weight:850}
+.demo-pill{padding:5px 9px;border:1px solid #ffffff50;border-radius:999px;background:#ffffff20;color:#fff;font-size:11px;font-weight:800}
+.preview-card{padding:17px;border-radius:19px;background:#fff;color:var(--ink)}
+.preview-card+.preview-card{margin-top:11px}
+.preview-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.preview-label{color:var(--muted);font-size:12px}
+.preview-value{font-size:17px;font-weight:850}
+.score{padding:5px 10px;border-radius:999px;background:var(--yellow);color:#80520d;font-size:13px;font-weight:850}
+.progress-track{height:9px;margin-top:11px;overflow:hidden;border-radius:999px;background:#edf0e7}
+.progress-fill{width:76%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e7a24e,#65c88b)}
+.preview-subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.subject-chip{padding:10px 6px;border-radius:13px;background:#f7f8f1;text-align:center;font-size:12px;font-weight:750}
+.subject-chip span{display:block;margin-bottom:3px;font-size:20px}
+.quick-facts{position:relative;z-index:1;margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #ffffff35;border-radius:20px;background:#ffffff12}
+.fact{padding:17px 18px;text-align:center}
+.fact+.fact{border-left:1px solid #ffffff35}
+.fact strong{display:block;font-size:21px}
+.fact span{color:#d9eedc;font-size:13px}
+section{padding:76px 0}
+.section-head{max-width:720px;margin:0 auto 34px;text-align:center}
+.kicker{margin:0 0 7px;color:var(--brand);font-size:13px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+h2{margin:0;color:var(--ink);font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-.7px}
+.section-head>p:last-child{margin:12px auto 0;color:var(--muted);font-size:17px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature{padding:23px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+.feature-icon{width:52px;height:52px;display:grid;place-items:center;margin-bottom:14px;border-radius:17px;background:var(--soft);font-size:27px}
+.feature:nth-child(3n+2) .feature-icon{background:var(--mint)}
+.feature:nth-child(3n) .feature-icon{background:var(--yellow)}
+.feature h3{margin:0 0 6px;font-size:18px;line-height:1.35}
+.feature p{margin:0;color:var(--muted);font-size:15px}
+.subjects-section{background:#fff}
+.subject-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.subject{padding:21px 12px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#fff,#fafbf5);text-align:center}
+.subject-icon{display:block;margin-bottom:8px;font-size:32px}
+.subject strong{display:block}
+.subject small{color:var(--muted)}
+.grade-note{margin:20px 0 0;padding:14px 18px;border-radius:15px;background:var(--soft);color:var(--muted);text-align:center}
+.parent-section{background:linear-gradient(180deg,var(--bg),#f0f4e8)}
+.parent-layout{display:grid;grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:24px}
+.family-photo{position:relative;min-height:440px;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:#e3e8dc;box-shadow:var(--shadow)}
+.family-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%}
+.family-photo:after{position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#14251cc8);content:""}
+.family-caption{position:absolute;z-index:1;right:22px;bottom:22px;left:22px;color:#fff}
+.family-caption span{display:inline-block;margin-bottom:8px;padding:5px 11px;border:1px solid #ffffff70;border-radius:999px;background:#ffffff25;font-size:12px;font-weight:800}
+.family-caption strong{display:block;font-size:clamp(21px,3vw,30px);line-height:1.2}
+.parent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.parent-grid .feature{box-shadow:none}
+.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.extra{padding:20px 17px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.extra strong{display:block;margin:8px 0 3px}
+.extra p{margin:0;color:var(--muted);font-size:14px}
+.devices{background:#fff}
+.device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.device{padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--bg)}
+.device-icon{font-size:32px}
+.device h3{margin:8px 0 5px}
+.device p{margin:0;color:var(--muted);font-size:15px}
+.device a{display:inline-block;margin-top:12px;color:var(--brand);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;counter-reset:step}
+.step{position:relative;padding:22px 20px 20px 62px;border:1px solid var(--line);border-radius:20px;background:var(--card);counter-increment:step}
+.step:before{position:absolute;top:20px;left:18px;display:grid;width:32px;height:32px;place-items:center;border-radius:50%;background:var(--brand);color:#fff;font-weight:850;content:counter(step)}
+.step h3{margin:0 0 5px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+.step a{color:var(--brand);font-weight:750}
+.cta-section{padding:18px 0 74px}
+.cta-box{position:relative;overflow:hidden;padding:48px 24px;border-radius:30px;background:radial-gradient(circle at 90% 15%,#ffd17d66,transparent 28%),linear-gradient(120deg,#164632,#21815a 70%,#ad6947);color:#fff;text-align:center}
+.cta-box h2{color:#fff}
+.cta-box>p{margin:11px auto 0;color:#e5f3e8}
+.cta-box .actions{justify-content:center}
+.footer{padding:27px 0;background:#18382a;color:#dcebe0;text-align:center}
+.footer p{margin:3px 0}
+.footer strong{color:#fff}
+.footer-contact{display:inline-block;margin-top:5px;color:#dcebe0;text-decoration:none}
+a:focus-visible{outline:3px solid #efa94f;outline-offset:3px}
+@media(max-width:850px){
+  .hero-grid{grid-template-columns:1fr 0.82fr;gap:24px}
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .parent-layout{grid-template-columns:1fr;gap:20px}
+  .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:118px}
+  .wrap{padding-inline:17px}
+  .nav{align-items:flex-start;flex-direction:column;gap:4px;padding-top:10px;padding-bottom:9px}
+  .nav-links{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:2px 0}
+  .nav-links a{flex:none;padding:7px 10px;font-size:13px}
+  .nav-links .nav-cta{margin-left:auto}
+  .hero{padding:49px 0 42px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero h1{font-size:clamp(39px,12vw,56px);letter-spacing:-1.3px}
+  .hero-copy{font-size:16px}
+  .actions{gap:8px}
+  .btn{min-height:47px;padding:10px 16px;font-size:14px}
+  .preview{max-width:440px;margin:auto;transform:none}
+  .quick-facts{grid-template-columns:repeat(2,1fr);margin-top:30px}
+  .fact{padding:13px 10px}
+  .fact:nth-child(3){border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid #ffffff35}
+  section{padding:58px 0}
+  .section-head{margin-bottom:26px}
+  .section-head>p:last-child{font-size:15px}
+  .feature-grid,.parent-grid{grid-template-columns:1fr}
+  .feature{padding:19px}
+  .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .subject:last-child{grid-column:span 2}
+  .extras{grid-template-columns:1fr 1fr}
+  .extra{padding:16px 13px}
+  .device-grid,.steps{grid-template-columns:1fr}
+  .cta-section{padding:6px 0 56px}
+  .cta-box{padding:36px 19px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="logo">🦉</div>
-  <h1>Tuấn Học Tập</h1>
-  <p>Ứng dụng học tập vui và dễ dùng dành cho học sinh tiểu học. Bố mẹ quản lý, con học mọi lúc.</p>
-  <a class="btn main" href="https://github.com/atuannguyen189-it/hoctap/releases/latest/download/app-debug.apk">⬇️ Tải app cho Android</a>
-  <a class="btn ghost" href="#cai-dat">Hướng dẫn cài đặt</a>
-  <small>Miễn phí · Dành cho điện thoại Android</small>
-</div></header>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Tuấn Học Tập - Trang chủ"><span class="brand-icon">🦉</span><span>Tuấn Học Tập</span></a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#mon-hoc">Môn học</a>
+      <a href="#phu-huynh">Phụ huynh</a>
+      <a href="#cai-dat">Cách dùng</a>
+      <a class="nav-cta" href="https://atuannguyen189-it.github.io/hoptapweb/">Mở bản web ↗</a>
+    </nav>
+  </div>
+</header>
 
 <main>
-<section><div class="wrap">
-  <h2>Vì sao các con thích học với Tuấn Học Tập?</h2>
-  <p class="lead">Gọn gàng, dễ bấm, giúp con học đều mỗi ngày.</p>
-  <div class="grid">
-    <div class="card"><div class="ic">📚</div><h3>Học theo từng lớp</h3><p>Mỗi bé chọn đúng lớp của mình và làm bài phù hợp với chương trình tiểu học.</p></div>
-    <div class="card"><div class="ic">📈</div><h3>Theo dõi tiến độ</h3><p>Xem kết quả các lần làm bài và quá trình học, bài đang làm dở vẫn được giữ lại.</p></div>
-    <div class="card"><div class="ic">🏆</div><h3>Bảng vinh danh</h3><p>Điểm số và thành tích giúp con có thêm động lực học mỗi ngày.</p></div>
-    <div class="card"><div class="ic">👨‍👩‍👧</div><h3>Bố mẹ quản lý</h3><p>Tài khoản chủ tạo và quản lý tài khoản cho từng bé, xem tiến độ học của các con.</p></div>
-    <div class="card"><div class="ic">☁️</div><h3>Dùng trên nhiều máy</h3><p>Tài khoản và lịch sử học được lưu trên máy chủ, đổi điện thoại hay cài lại vẫn không mất.</p></div>
-    <div class="card"><div class="ic">🎨</div><h3>Giao diện dễ thương</h3><p>Chọn màu yêu thích, ảnh đại diện riêng cho từng bé và có chế độ nền tối.</p></div>
-  </div>
-</div></section>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">✨ Học vui · Luyện đều · Tiến bộ mỗi ngày</div>
+          <h1>Học tập vui hơn,<br><span>tự tin hơn mỗi ngày</span></h1>
+          <p class="hero-copy">Cùng con luyện tập theo từng lớp, xem rõ kết quả và xây dựng thói quen học tập tích cực. Bố mẹ cũng dễ dàng theo dõi, đồng hành cùng con.</p>
+          <div class="actions">
+            <a class="btn btn-light" href="https://atuannguyen189-it.github.io/hoptapweb/">🌐 Trải nghiệm bản web</a>
+            <a class="btn btn-outline" href="https://github.com/atuannguyen189-it/hoctap/releases/latest/download/app-debug.apk">⬇️ Tải ứng dụng Android</a>
+          </div>
+          <p class="hero-note">Dùng trên trình duyệt máy tính, iPhone, iPad · Android có ứng dụng riêng</p>
+        </div>
+        <div class="preview" aria-label="Minh họa màn hình theo dõi học tập">
+          <div class="preview-head"><span class="preview-title">📚 Góc học tập của con</span><span class="demo-pill">Minh họa</span></div>
+          <div class="preview-card">
+            <div class="preview-row"><div><div class="preview-label">Tiến độ tuần này</div><div class="preview-value">Con đang tiến bộ!</div></div><span class="score">⭐ 8.5</span></div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <div class="preview-row" style="margin-top:12px"><span class="preview-label">Điểm trung bình</span><strong>8.5 / 10</strong></div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-label">Học tập theo môn</div>
+            <div class="preview-subjects">
+              <div class="subject-chip"><span>➗</span>Toán</div>
+              <div class="subject-chip"><span>🔤</span>Tiếng Anh</div>
+              <div class="subject-chip"><span>✏️</span>Tiếng Việt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="quick-facts" aria-label="Tổng quan ứng dụng">
+        <div class="fact"><strong>Lớp 1–9</strong><span>Nội dung theo lớp</span></div>
+        <div class="fact"><strong>Tối đa 5 môn</strong><span>Tùy theo khối lớp</span></div>
+        <div class="fact"><strong>30 câu</strong><span>Mỗi bài luyện tập</span></div>
+        <div class="fact"><strong>Miễn phí</strong><span>Bắt đầu học dễ dàng</span></div>
+      </div>
+    </div>
+  </section>
 
-<section id="cai-dat" style="background:var(--soft)"><div class="wrap">
-  <h2>Cài đặt chỉ trong 4 bước</h2>
-  <p class="lead">Dành cho điện thoại Android.</p>
-  <ol class="steps">
-    <li>Bấm nút <b>Tải app cho Android</b> để tải file <b>app-debug.apk</b>.</li>
-    <li>Mở file vừa tải. Nếu máy hỏi, chọn <b>Cho phép cài ứng dụng từ nguồn này</b>.</li>
-    <li>Bấm <b>Cài đặt</b> và chờ vài giây.</li>
-    <li>Mở app, tạo tài khoản chủ, rồi thêm tài khoản cho bé và bắt đầu học.</li>
-  </ol>
-  <p class="note" style="text-align:center">Lần sau có bản mới, chỉ cần vào <b>Cài đặt → Cập nhật phiên bản</b> trong app, không cần tải lại từ trang này.</p>
-</div></section>
+  <section id="tinh-nang">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Học tập chủ động</p>
+        <h2>Mọi điều cần thiết cho một hành trình học vui</h2>
+        <p>Bài luyện tập, kết quả và thói quen học tập được gói gọn trong một giao diện thân thiện với trẻ.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">🎯</div><h3>Bài học phù hợp từng lớp</h3><p>Nội dung được chọn theo lớp của bé, từ lớp 1 đến lớp 9; câu hỏi thay đổi để con luyện tập thường xuyên.</p></article>
+        <article class="feature"><div class="feature-icon">📝</div><h3>30 câu trong mỗi bài</h3><p>Luyện theo môn với câu hỏi trắc nghiệm và câu trả lời ngắn; hoàn thành bài để nhận điểm và sao.</p></article>
+        <article class="feature"><div class="feature-icon">⏸️</div><h3>Lưu bài đang làm</h3><p>Bé có thể tạm nghỉ rồi tiếp tục từ câu đã làm dở, không phải bắt đầu lại bài luyện tập.</p></article>
+        <article class="feature"><div class="feature-icon">📊</div><h3>Theo dõi tiến độ rõ ràng</h3><p>Xem số bài đã làm và điểm trung bình theo từng môn, giúp con và bố mẹ biết mình đang tiến bộ ra sao.</p></article>
+        <article class="feature"><div class="feature-icon">✅</div><h3>Xem lại từng câu trả lời</h3><p>Kết quả lưu đáp án của con, đáp án đúng và câu làm chưa chính xác để cả nhà cùng xem lại.</p></article>
+        <article class="feature"><div class="feature-icon">🔁</div><h3>Ôn tập và luyện câu sai</h3><p>Làm nhanh 10 câu ôn tập theo môn hoặc quay lại những câu con từng trả lời chưa đúng.</p></article>
+        <article class="feature"><div class="feature-icon">🔥</div><h3>Điểm danh tạo thói quen</h3><p>Hoàn thành đủ 3 môn trong ngày để ghi nhận chuỗi ngày học liên tiếp và khích lệ con duy trì đều đặn.</p></article>
+        <article class="feature"><div class="feature-icon">🏆</div><h3>Bảng ghi danh trong gia đình</h3><p>Các bé cùng gia đình có thể xem bảng xếp hạng theo điểm trung bình để thêm động lực học tập.</p></article>
+        <article class="feature"><div class="feature-icon">🔊</div><h3>Lời chào bằng tiếng Việt</h3><p>Ứng dụng có thể đọc lời chào khi mở trang trên thiết bị hỗ trợ giọng nói, tạo cảm giác gần gũi với bé.</p></article>
+      </div>
+    </div>
+  </section>
 
-<section><div class="wrap">
-  <div class="cta">
-    <h2>Sẵn sàng cho con học ngay hôm nay?</h2>
-    <p class="lead">Tải về chỉ mất ít phút, không cần đăng ký phức tạp.</p>
-    <a class="btn main" href="https://github.com/atuannguyen189-it/hoctap/releases/latest/download/app-debug.apk">⬇️ Tải Tuấn Học Tập</a>
-    <p class="note">Không tải được? <a href="https://github.com/atuannguyen189-it/hoctap/releases/latest" style="color:var(--brand)">Mở trang phát hành trên GitHub</a></p>
-  </div>
-</div></section>
+  <section id="mon-hoc" class="subjects-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Kiến thức đa dạng</p>
+        <h2>Các môn học theo từng khối lớp</h2>
+        <p>Bé chọn đúng lớp để xem môn học và bài luyện tập phù hợp.</p>
+      </div>
+      <div class="subject-grid">
+        <div class="subject"><span class="subject-icon">➗</span><strong>Toán</strong><small>Tư duy, tính toán</small></div>
+        <div class="subject"><span class="subject-icon">🔤</span><strong>Tiếng Anh</strong><small>Từ vựng, ngữ pháp</small></div>
+        <div class="subject"><span class="subject-icon">✏️</span><strong>Tiếng Việt</strong><small>Từ ngữ, câu, đọc hiểu</small></div>
+        <div class="subject"><span class="subject-icon">🏛️</span><strong>Lịch sử</strong><small>Sự kiện, mốc thời gian</small></div>
+        <div class="subject"><span class="subject-icon">🌍</span><strong>Địa lý</strong><small>Việt Nam và thế giới</small></div>
+      </div>
+      <p class="grade-note">Toán, Tiếng Anh và Tiếng Việt có ở các lớp phù hợp; Lịch sử và Địa lý được bổ sung từ lớp 4 trở lên.</p>
+    </div>
+  </section>
+
+  <section id="phu-huynh" class="parent-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Bố mẹ đồng hành</p>
+        <h2>Quản lý nhẹ nhàng, nắm bắt tiến độ của con</h2>
+        <p>Tài khoản chủ giúp bố mẹ tổ chức việc học cho từng bé và hỗ trợ các con khi cần.</p>
+      </div>
+      <div class="parent-layout">
+        <figure class="family-photo">
+          <img src="assets/family-study.jpg" alt="Hai anh em vui vẻ bên vườn hoa">
+          <figcaption class="family-caption"><span>👨‍👩‍👧‍👦 Cùng con học mỗi ngày</span><strong>Mỗi tiến bộ nhỏ đều đáng tự hào</strong></figcaption>
+        </figure>
+        <div class="parent-grid">
+          <article class="feature"><div class="feature-icon">👤</div><h3>Tạo và quản lý tài khoản bé</h3><p>Thêm nhiều tài khoản nhánh, đặt lớp và chỉnh thông tin cho từng con.</p></article>
+          <article class="feature"><div class="feature-icon">📈</div><h3>Xem kết quả chi tiết</h3><p>Theo dõi điểm trung bình, lịch sử bài làm và câu trả lời của từng bé.</p></article>
+          <article class="feature"><div class="feature-icon">🔐</div><h3>Hỗ trợ tài khoản</h3><p>Đặt lại mật khẩu, xử lý yêu cầu quên mật khẩu và duyệt tài khoản đăng ký mới.</p></article>
+          <article class="feature"><div class="feature-icon">☁️</div><h3>Đồng bộ khi có Internet</h3><p>Tài khoản và tiến độ được đồng bộ để gia đình tiện sử dụng trên các thiết bị khác nhau.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Thân thiện với từng bé</p>
+        <h2>Cá nhân hóa góc học tập của con</h2>
+        <p>Nhiều tùy chọn nhỏ giúp trải nghiệm gần gũi và thoải mái hơn mỗi ngày.</p>
+      </div>
+      <div class="extras">
+        <div class="extra"><span>🎨</span><strong>Màu sắc yêu thích</strong><p>Chọn trong 4 màu giao diện, bật chế độ nền tối khi cần.</p></div>
+        <div class="extra"><span>🖼️</span><strong>Ảnh đại diện riêng</strong><p>Dùng nhân vật vui nhộn hoặc chọn ảnh từ thiết bị.</p></div>
+        <div class="extra"><span>⏰</span><strong>Nhắc giờ học</strong><p>Thêm lịch nhắc học lặp lại hằng ngày vào lúc 19:00.</p></div>
+        <div class="extra"><span>👆</span><strong>Đăng nhập tiện lợi</strong><p>Bật Face ID hoặc vân tay trên thiết bị hỗ trợ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cai-dat" class="devices">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Học trên thiết bị của gia đình</p>
+        <h2>Mở Tuấn Học Tập theo cách bạn muốn</h2>
+        <p>Chọn dùng ngay trên trình duyệt hoặc tải ứng dụng Android.</p>
+      </div>
+      <div class="device-grid">
+        <article class="device"><div class="device-icon">🌐</div><h3>Web trên máy tính</h3><p>Mở trang học tập bằng trình duyệt, đăng nhập và bắt đầu luyện tập.</p><a href="https://atuannguyen189-it.github.io/hoptapweb/">Mở bản web ↗</a></article>
+        <article class="device"><div class="device-icon">🍎</div><h3>iPhone và iPad</h3><p>Mở bằng Safari. Có thể chọn Chia sẻ → Thêm vào màn hình chính để tạo lối tắt.</p><a href="https://atuannguyen189-it.github.io/hoptapweb/">Dùng trên iPhone/iPad ↗</a></article>
+        <article class="device"><div class="device-icon">🤖</div><h3>Ứng dụng Android</h3><p>Tải file APK và làm theo hướng dẫn cài đặt bên dưới.</p><a href="https://github.com/atuannguyen189-it/hoctap/releases/latest/download/app-debug.apk">Tải ứng dụng Android ↗</a></article>
+      </div>
+      <p class="grade-note">iPhone/iPad sử dụng phiên bản web; hiện chưa có ứng dụng iOS riêng trên App Store.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Bắt đầu thật đơn giản</p>
+        <h2>Vào học chỉ với vài bước</h2>
+      </div>
+      <div class="steps">
+        <article class="step"><h3>Mở ứng dụng hoặc trang web</h3><p>Chọn bản web trên iPhone, iPad, máy tính; hoặc tải ứng dụng cho Android.</p></article>
+        <article class="step"><h3>Tạo tài khoản gia đình</h3><p>Tạo tài khoản chủ, sau đó thêm tài khoản riêng và chọn lớp cho từng bé.</p></article>
+        <article class="step"><h3>Chọn môn và bắt đầu luyện tập</h3><p>Hoàn thành bài, xem điểm, ôn tập câu sai và theo dõi tiến độ học.</p></article>
+      </div>
+      <div class="steps" style="margin-top:20px">
+        <article class="step"><h3>Cài APK trên Android</h3><p>Tải file APK, mở file và xác nhận cho phép cài đặt ứng dụng nếu điện thoại yêu cầu.</p></article>
+        <article class="step"><h3>Thêm lối tắt trên iPhone/iPad</h3><p>Mở trang bằng Safari → Chia sẻ → Thêm vào màn hình chính.</p></article>
+        <article class="step"><h3>Giữ bài đang làm</h3><p>Nếu cần nghỉ giữa chừng, quay lại bài để tiếp tục từ tiến độ đã lưu.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Cùng con bắt đầu một ngày học vui!</h2>
+        <p>Mở bản web ngay hoặc tải ứng dụng Android miễn phí.</p>
+        <div class="actions">
+          <a class="btn btn-light" href="https://atuannguyen189-it.github.io/hoptapweb/">🌐 Mở Tuấn Học Tập trên web</a>
+          <a class="btn btn-outline" href="https://github.com/atuannguyen189-it/hoctap/releases/latest/download/app-debug.apk">⬇️ Tải cho Android</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>Tạo bởi Tuấn Hust · Tuấn Học Tập – ứng dụng học tập cho học sinh tiểu học</footer>
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Tuấn Học Tập</strong> · Học vui, tiến bộ mỗi ngày</p>
+    <p>Tạo bởi Tuấn Hust · <a class="footer-contact" href="tel:0969846222">0969846222</a></p>
+  </div>
+</footer>
 </body>
 </html>
