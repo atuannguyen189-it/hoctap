@@ -81,6 +81,14 @@ h2{margin:0;color:var(--ink);font-size:clamp(28px,4vw,40px);line-height:1.2;lett
 .feature:nth-child(3n) .feature-icon{background:var(--yellow)}
 .feature h3{margin:0 0 6px;font-size:18px;line-height:1.35}
 .feature p{margin:0;color:var(--muted);font-size:15px}
+.screenshots-section{background:var(--soft)}
+.screen-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.screen-card{min-width:0;margin:0}
+.phone-frame{width:min(100%,230px);margin:0 auto;padding:8px;border:1px solid #ffffff20;border-radius:32px;background:#18382a;box-shadow:0 16px 34px #27463124}
+.phone-frame img{display:block;width:100%;height:auto;border-radius:24px;background:#fff}
+.screen-card figcaption{max-width:230px;margin:13px auto 0;text-align:center}
+.screen-card figcaption strong{display:block;font-size:16px}
+.screen-card figcaption span{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.45}
 .subjects-section{background:#fff}
 .subject-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .subject{padding:21px 12px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#fff,#fafbf5);text-align:center}
@@ -128,6 +136,7 @@ a:focus-visible{outline:3px solid #efa94f;outline-offset:3px}
 @media(max-width:850px){
   .hero-grid{grid-template-columns:1fr 0.82fr;gap:24px}
   .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .screen-gallery{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
   .subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .parent-layout{grid-template-columns:1fr;gap:20px}
   .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -174,6 +183,7 @@ a:focus-visible{outline:3px solid #efa94f;outline-offset:3px}
     <a class="brand" href="#" aria-label="Tuấn Học Tập - Trang chủ"><span class="brand-icon">🦉</span><span>Tuấn Học Tập</span></a>
     <nav class="nav-links" aria-label="Điều hướng chính">
       <a href="#tinh-nang">Tính năng</a>
+      <a href="#giao-dien">Giao diện</a>
       <a href="#mon-hoc">Môn học</a>
       <a href="#phu-huynh">Phụ huynh</a>
       <a href="#cai-dat">Cách dùng</a>
@@ -243,6 +253,34 @@ a:focus-visible{outline:3px solid #efa94f;outline-offset:3px}
     </div>
   </section>
 
+  <section id="giao-dien" class="screenshots-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Xem trước trên điện thoại</p>
+        <h2>Giao diện thật, dễ nhìn và dễ sử dụng</h2>
+        <p>Một vài màn hình trong ứng dụng: đăng nhập, học tập hằng ngày và cài đặt tài khoản.</p>
+      </div>
+      <div class="screen-gallery">
+        <figure class="screen-card">
+          <div class="phone-frame"><img src="screen-login.png" width="768" height="1802" loading="lazy" alt="Màn hình chào mừng và đăng nhập Tuấn Học Tập"></div>
+          <figcaption><strong>Đăng nhập dễ dàng</strong><span>Chào mừng bé vào góc học tập riêng.</span></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <div class="phone-frame"><img src="screen-home.png" width="768" height="1478" loading="lazy" alt="Màn hình bài học hôm nay với điểm danh và danh sách môn học"></div>
+          <figcaption><strong>Bài học hôm nay</strong><span>Điểm danh, chọn môn và tiếp tục bài đang làm.</span></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <div class="phone-frame"><img src="screen-settings.png" width="768" height="1478" loading="lazy" alt="Màn hình cài đặt hồ sơ và giao diện học tập"></div>
+          <figcaption><strong>Cài đặt theo sở thích</strong><span>Quản lý hồ sơ, giao diện và ảnh đại diện.</span></figcaption>
+        </figure>
+        <figure class="screen-card">
+          <div class="phone-frame"><img src="screen-login-saved.png" width="768" height="1738" loading="lazy" alt="Màn hình đăng nhập nhanh bằng mật khẩu hoặc vân tay"></div>
+          <figcaption><strong>Đăng nhập nhanh</strong><span>Dùng mật khẩu, sinh trắc học hoặc lấy lại quyền truy cập.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section id="mon-hoc" class="subjects-section">
     <div class="wrap">
       <div class="section-head">
@@ -270,7 +308,7 @@ a:focus-visible{outline:3px solid #efa94f;outline-offset:3px}
       </div>
       <div class="parent-layout">
         <figure class="family-photo">
-          <img src="assets/family-study.jpg" alt="Hai anh em vui vẻ bên vườn hoa">
+          <img src="family-study.jpg" alt="Hai anh em vui vẻ bên vườn hoa">
           <figcaption class="family-caption"><span>👨‍👩‍👧‍👦 Cùng con học mỗi ngày</span><strong>Mỗi tiến bộ nhỏ đều đáng tự hào</strong></figcaption>
         </figure>
         <div class="parent-grid">
