@@ -1,1 +1,9 @@
-{"version":"3.16","package":"com.tuanhust.hoctap.preview314","notes":["Bộ hình học theo từng lớp 1–9.","Cập nhật qua trình duyệt, giữ dữ liệu của bản Thử."]}
+{
+  "version": "3.17",
+  "package": "com.tuanhust.hoctap.preview314",
+  "notes": [
+    "Tự đọc đề khi mở bài và chuyển câu.",
+    "Luyện riêng Hình học và Tính toán từ lớp 1 đến lớp 9. Thêm Âm nhạc và Mỹ thuật.",
+    "Ưu tiên câu chưa gặp, có nền biển, chế độ sáng tối và ảnh nền tùy chọn."
+  ]
+}
